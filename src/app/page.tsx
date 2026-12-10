@@ -64,7 +64,7 @@ export default function HomePage() {
                 className="h-full w-full object-cover"
               />
             </div>
-            <figcaption className="mt-3 flex items-center justify-between font-mono-tech text-[11px] text-[var(--c-muted)]">
+            <figcaption className="mt-3 flex items-center justify-between gap-4 font-mono-tech text-[11px] text-[var(--c-muted)]">
               <span>{site.hero.primaryImage.caption}</span>
               <span>35mm · f/2.8</span>
             </figcaption>
@@ -85,7 +85,7 @@ export default function HomePage() {
                   className="h-full w-full object-cover"
                 />
               </div>
-              <figcaption className="mt-3 flex items-center justify-between font-mono-tech text-[11px] text-[var(--c-muted)]">
+              <figcaption className="mt-3 flex items-center justify-between gap-4 font-mono-tech text-[11px] text-[var(--c-muted)]">
                 <span>{site.hero.secondaryImage.caption}</span>
                 <span>ISO 100</span>
               </figcaption>

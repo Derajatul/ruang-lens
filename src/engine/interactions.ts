@@ -21,13 +21,18 @@ export function initMagnetic(root: ParentNode = document) {
 
 let follower: HTMLElement | null = null;
 export function initCursor() {
-  if (follower || isTouch() || prefersReducedMotion()) return;
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (follower || !finePointer || isTouch() || prefersReducedMotion()) return;
   follower = document.getElementById('cursor');
   if (!follower) return;
   const label = follower.querySelector<HTMLElement>('[data-cursor-label]');
   const x = gsap.quickTo(follower, 'x', { duration: 0.4, ease: 'power3.out' });
   const y = gsap.quickTo(follower, 'y', { duration: 0.4, ease: 'power3.out' });
   addEventListener('pointermove', (e) => {
+    if (document.documentElement.classList.contains('modal-open')) {
+      follower!.classList.remove('is-active');
+      return;
+    }
     x(e.clientX); y(e.clientY);
     const target = (e.target as HTMLElement).closest<HTMLElement>('[data-cursor]');
     const text = target?.dataset.cursor || '';

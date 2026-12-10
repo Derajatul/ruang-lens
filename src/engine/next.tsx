@@ -8,6 +8,8 @@ export function Engine({ setup }: { setup?: () => void }) {
   const pathname = usePathname();
   const mode = useRef<'idle' | 'push' | 'pop'>('idle');
   const first = useRef(true);
+  const currentPath = useRef(pathname);
+  currentPath.current = pathname;
 
   // Wait for page content hydration before GSAP mutates [data-split] / [data-reveal]
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -48,7 +50,11 @@ export function Engine({ setup }: { setup?: () => void }) {
       cleanup();
       router.push(href, { scroll: false });
     };
-    const onPop = () => { mode.current = 'pop'; cleanup(); };
+    const onPop = () => {
+      if (location.pathname === currentPath.current) return; // hash-only navigation (#konsultasi, etc.)
+      mode.current = 'pop';
+      cleanup();
+    };
     document.addEventListener('click', onClick, true);
     addEventListener('popstate', onPop);
     return () => {

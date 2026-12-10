@@ -20,11 +20,14 @@ export function PortfolioGallery() {
 
   const closeModal = useCallback(() => {
     setSelectedIndex(null);
+    document.documentElement.classList.remove('modal-open');
     startScroll();
   }, []);
 
   const openModal = useCallback((idx: number) => {
     setSelectedIndex(idx);
+    document.documentElement.classList.add('modal-open');
+    document.getElementById('cursor')?.classList.remove('is-active');
     stopScroll();
   }, []);
 
@@ -37,6 +40,12 @@ export function PortfolioGallery() {
   const goNext = useCallback(() => {
     setSelectedIndex((prev) => (prev === null ? null : (prev + 1) % filtered.length));
   }, [filtered.length]);
+
+  useEffect(() => {
+    return () => {
+      document.documentElement.classList.remove('modal-open');
+    };
+  }, []);
 
   useEffect(() => {
     if (selectedIndex === null) return;
@@ -112,7 +121,7 @@ export function PortfolioGallery() {
                     setActiveCategory(cat);
                     setSelectedIndex(null);
                   }}
-                  className={`min-h-[44px] rounded-[var(--radius)] border px-3.5 py-2 text-xs font-medium tracking-wide transition-all duration-300 hover:-translate-y-0.5 ${
+                  className={`min-h-[44px] whitespace-nowrap rounded-[var(--radius)] border px-3.5 py-2 text-xs font-medium tracking-wide transition-all duration-300 hover:-translate-y-0.5 ${
                     isActive
                       ? 'border-[var(--c-fg)] bg-[var(--c-fg)] text-[var(--c-bg)] hover:opacity-90'
                       : 'border-[var(--c-line)] bg-transparent text-[var(--c-muted)] hover:border-[var(--c-fg)] hover:bg-[var(--c-surface)] hover:text-[var(--c-fg)]'
@@ -183,8 +192,7 @@ export function PortfolioGallery() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="lightbox-title"
-          className="fixed inset-0 flex items-center justify-center bg-[#0E0E0E]/95 p-4 backdrop-blur-md sm:p-8"
-          style={{ zIndex: 'var(--z-modal)' }}
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#0E0E0E]/95 p-4 backdrop-blur-md sm:p-8"
           onClick={closeModal}
         >
           <div
@@ -216,7 +224,7 @@ export function PortfolioGallery() {
             </div>
 
             {/* Lightbox Details */}
-            <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-4">
+            <div className="flex flex-col justify-between p-6 pb-20 sm:p-8 lg:col-span-4 lg:pb-8">
               <div>
                 <p className="font-mono-tech text-xs tracking-wider uppercase text-[var(--c-accent)]">
                   {selectedItem.category}
@@ -276,13 +284,13 @@ export function PortfolioGallery() {
                 >
                   Konsultasikan Gaya Serupa
                 </button>
-                <div className="flex items-center justify-between gap-2 pt-2">
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
                   <div className="flex gap-2">
                     <button
                       type="button"
                       onClick={goPrev}
                       aria-label="Foto sebelumnya"
-                      className="btn-outline min-h-[44px] px-3 text-xs"
+                      className="btn-outline min-h-[44px] whitespace-nowrap px-3 text-xs"
                     >
                       ← Sebelumnya
                     </button>
@@ -290,7 +298,7 @@ export function PortfolioGallery() {
                       type="button"
                       onClick={goNext}
                       aria-label="Foto berikutnya"
-                      className="btn-outline min-h-[44px] px-3 text-xs"
+                      className="btn-outline min-h-[44px] whitespace-nowrap px-3 text-xs"
                     >
                       Berikutnya →
                     </button>
@@ -298,7 +306,7 @@ export function PortfolioGallery() {
                   <Link
                     href={`/karya/${selectedItem.slug}/`}
                     onClick={closeModal}
-                    className="link-draw font-mono-tech text-xs text-[var(--c-muted)] hover:text-[var(--c-fg)]"
+                    className="link-draw whitespace-nowrap font-mono-tech text-xs text-[var(--c-muted)] hover:text-[var(--c-fg)]"
                   >
                     Detail Studi
                   </Link>
