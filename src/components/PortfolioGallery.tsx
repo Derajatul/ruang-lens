@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import Image from 'next/image';
 import Link from 'next/link';
 import { categories, portfolio, type Category, type PortfolioItem } from '@/data/site';
@@ -186,15 +187,16 @@ export function PortfolioGallery() {
         ))}
       </div>
 
-      {/* Lightbox / Modal Preview */}
-      {selectedItem && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="lightbox-title"
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#0E0E0E]/95 p-4 backdrop-blur-md sm:p-8"
-          onClick={closeModal}
-        >
+      {/* Lightbox / Modal Preview (portaled to body so z-[100] sits above <header> stacking context) */}
+      {selectedItem &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="lightbox-title"
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-[#0E0E0E]/95 p-4 pt-20 backdrop-blur-md sm:p-8"
+            onClick={closeModal}
+          >
           <div
             className="relative grid max-h-[92dvh] w-full max-w-6xl grid-cols-1 overflow-y-auto border border-[var(--c-line)] bg-[var(--c-surface)] lg:grid-cols-12"
             onClick={(e) => e.stopPropagation()}
@@ -314,8 +316,9 @@ export function PortfolioGallery() {
               </div>
             </div>
           </div>
-        </div>
-      )}
+        </div>,
+          document.body
+        )}
     </section>
   );
 }
