@@ -3,12 +3,12 @@
 ## Phase 0: Brief
 - **Subject:** Ruang Lens — Studio fotografi & visual komersial independen (Jakarta / Bandung) yang berfokus pada `Brand & Produk`, `Arsitektur & Interior`, dan `Potret Editorial`.
 - **Audience:** Brand director, arsitek, desainer interior, agensi kreatif, dan pendiri merek lokal yang mencari produksi visual berstandar editorial.
-- **Job of the site:** Memperlihatkan kurasi karya visual dengan kualitas galeri arsitektural, menjelaskan paket layanan secara transparan, dan mengarahkan klien untuk mengirim brief proyek langsung ke WhatsApp `6283874227450`.
+- **Job of the site:** Memperlihatkan kurasi karya visual dengan kualitas galeri arsitektural, menjelaskan paket layanan secara transparan, dan mengarahkan klien untuk mengirim brief proyek langsung ke WhatsApp `6285178238004`.
 - **Language:** Bahasa Indonesia (editorial, ringkas, spesifik, tanpa filler).
 - **Explicit Assumptions (marked `placeholder: true` in `src/data/site.ts`):**
   - Lokasi operasional diasumsikan berbasis di Jakarta Selatan dengan jangkauan produksi Jabodetabek & Bandung.
   - 6 proyek portofolio kurasi adalah studi kasus fiktif yang realistis untuk Ruang Lens (menggunakan foto Unsplash berlisensi bebas yang dikurasi dalam satu kesatuan visual, dengan kredit fotografer di kolofon).
-  - Jam studio lokal (WIB / UTC+7) dan nomor kontak WhatsApp `6283874227450` sesuai brief.
+  - Jam studio lokal (WIB / UTC+7) dan nomor kontak WhatsApp `6285178238004` sesuai brief.
 
 ## Phase 1: Concept Card
 ```
@@ -43,7 +43,7 @@ Screenshot:  The asymmetric hero frame: oversized architectural display type ("R
   1. **Hero (Full-viewport Asymmetric Split + Statement):** 2 curated editorial photographs, studio statement, and "Konsultasi Proyek" CTA.
   2. **Galeri Portofolio Pilihan (Gallery Wall + Interactive Filter & Lightbox):** 6 curated photographs across `Semua`, `Brand & Produk`, `Arsitektur & Interior`, `Potret Editorial`, with asymmetric 12-col placement and full lightbox modal preview.
   3. **Paket Layanan Transparan (Architectural Rate Card):** 3-tier transparent production packages (`Paket Katalog Produk Rp 1.200.000`, `Paket Editorial / Brand Rp 2.800.000`, `Custom Production`) with clear deliverables and direct pre-fill link to the consultation form.
-  4. **Konsultasi Proyek (Studio Brief Builder → WhatsApp):** Structured 2-column brief form (`Nama / Brand`, `Jenis Pemotretan`, `Rencana Tanggal`, `Catatan`) with live message preview and instant WhatsApp `6283874227450` handoff.
+  4. **Konsultasi Proyek (Studio Brief Builder → WhatsApp):** Structured 2-column brief form (`Nama / Brand`, `Jenis Pemotretan`, `Rencana Tanggal`, `Catatan`) with live message preview and instant WhatsApp `6285178238004` handoff.
   5. **Footer (Studio Colophon & Finale):** Large wordmark, photo credits, studio info, and floating corner badge `"Concept Demo by Andla Studio"` linking to `https://andla-studio-eta.vercel.app/`.
 
 ### Shape & Motion Language

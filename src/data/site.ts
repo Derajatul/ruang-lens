@@ -42,7 +42,7 @@ export const site = {
   url: 'https://ruang-lens.vercel.app',
   city: 'Jakarta Selatan',
   studioHours: 'Senin - Sabtu, 09.00 - 18.00 WIB',
-  whatsappNumber: '6283874227450',
+  whatsappNumber: '6285178238004',
   email: 'halo@ruanglens.studio',
   instagram: 'https://instagram.com',
   demoBadge: {
